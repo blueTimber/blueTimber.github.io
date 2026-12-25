@@ -4,7 +4,7 @@ import Project from '../Components/Project';
 import { MoveLeft, MoveRight } from '../Components/Project';
 import VertPreview from '../Components/VertPreview';
 import { Square, Landscape, Portrait } from '../Components/Collage';
-import React, { useEffect } from 'react';
+import React, {useEffect, useMemo} from 'react';
 
 function Home() {
   useEffect(() => {
@@ -12,6 +12,12 @@ function Home() {
       MoveRight();
     }, 3000);
     return () => clearInterval(interval);
+  }, []);
+
+  const age = useMemo(() => {
+      var ageDifMs = Date.now() - new Date(2003, 2, 25);
+      var ageDate = new Date(ageDifMs); // miliseconds from epoch
+      return Math.abs(ageDate.getUTCFullYear() - 1970);
   }, []);
 
   return (
@@ -31,8 +37,8 @@ function Home() {
             <div id="protrait"></div>
             <div className="faded">
               <p style={{ margin: "0", fontSize: "1.2vmax", fontWeight: "400", color: "#a0a0a0", textAlign: "right" }}>
-                'Sup! I'm Jonte Herben, and I'm 21 years old and have just completed my Computer Science & Engineering bachelor at TU Delft.
-                I'm also a hobbyist game-dev and 3D artist for well over 5 years now.
+                'Sup! I'm Jonte Herben, and I'm {age} years old and doing my Computer Science master at TU Delft.
+                I've also been a hobbyist game-dev and 3D artist for about 10 years now.
               </p>
             </div>
           </div>
